@@ -1,3 +1,15 @@
+@extends('layouts.admin')
+
+@section('title', 'Dashboard')
+
+@section('content')
+<div class="container">
+    <h3>Welcome to Admin Dashboard</h3>
+    <p class="text-muted">Manage your categories easily from the sidebar.</p>
+</div>
+@endsection
+
+<!--
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,3 +32,4 @@
 </div>
 </body>
 </html>
+-->
