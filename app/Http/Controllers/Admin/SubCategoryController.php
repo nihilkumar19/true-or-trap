@@ -30,7 +30,7 @@ class SubCategoryController extends Controller
         $validated = $request->validate([
             'category_id'    => 'required|exists:categories,id',
             'name'           => 'required|string|max:255',
-            'icon'           => 'nullable|image|mimes:jpg,jpeg,png,svg|max:2048',
+            'icon'           => 'nullable|image|mimes:jpg,jpeg,png,svg|max:3072',
             'display_order'  => 'required|integer|min:1|max:10|unique:subcategories,display_order,NULL,id,category_id,' . $request->category_id,
         ]);
 

@@ -180,6 +180,7 @@ return [
     | the aliases are "lazy" loaded so they don't hinder performance.
     |
     */
+    'google_analytics_id' => env('GOOGLE_ANALYTICS_ID', null),
 
     'aliases' => Facade::defaultAliases()->merge([
         // 'Example' => App\Facades\Example::class,

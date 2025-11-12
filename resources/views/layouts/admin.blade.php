@@ -35,14 +35,14 @@
         }
         .navbar-top {
             position: fixed;
-            top:0;
-            left:230px;
-            right:0;
+            top: 0;
+            left: 230px;
+            right: 0;
             z-index: 100;
         }
     </style>
-
 </head>
+
 <body>
 
 <nav class="navbar navbar-dark bg-dark navbar-top p-2">
@@ -62,18 +62,19 @@
     <a href="{{ route('admin.subcategories.index') }}" class="{{ request()->is('admin/subcategories*') ? 'active':'' }}">Sub Categories</a>
 
     <a href="{{ route('admin.offers.index') }}" class="{{ request()->is('admin/offers*') ? 'active' : '' }}">Offers</a>
+
+    {{-- ✅ NEW LINK: Newsletter Subscribers --}}
+    <a href="{{ route('admin.newsletters.index') }}" class="{{ request()->is('admin/newsletters*') ? 'active' : '' }}">Newsletter Subscribers</a>
+
 </div>
 
 <div class="content-page">
     @yield('content')
-   
 </div>
-        <footer class="mt-auto text-center mt-5 text-muted">
-            <p>&copy; {{ date('Y') }} Nihil Kumar. All rights reserved.</p>
-        </footer>
+
+<footer class="mt-auto text-center mt-5 text-muted">
+    <p>&copy; {{ date('Y') }} Dsolution. All rights reserved.</p>
+</footer>
 
 </body>
 </html>
-
-
-  
