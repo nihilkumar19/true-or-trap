@@ -33,7 +33,8 @@
     {{-- 📰 Newsletter Subscription Footer --}}
     <footer class="bg-light py-5 mt-5 border-top">
         <div class="container text-center">
-            <!--<h5 class="mb-3">Subscribe to Our Newsletter</h5>
+            <!--  
+                <h5 class="mb-3">Subscribe to Our Newsletter</h5>
 
             <form action="{{ route('newsletter.subscribe') }}" method="POST" class="d-flex justify-content-center align-items-center" style="max-width: 400px; margin: 0 auto;">
                 @csrf
@@ -45,10 +46,22 @@
                 <div class="alert alert-success mt-3" style="max-width:400px; margin:10px auto;">
                     {{ session('success') }}
                 </div>
-            @endif-->
+            @endif
+        -->
 
-            <p class="mt-4 text-muted small">© {{ date('Y') }} Dsolution. All rights reserved.</p>
+            <p class="mt-4">
+             <a href="{{ route('page.about') }}">About</a> |
+             <a href="{{ route('page.terms') }}">Terms & Conditions</a> |
+             <a href="{{ route('page.privacy') }}">Privacy Policy</a> |
+             <a href="{{ route('page.contact') }}">Contact Us</a>
+            </p>
+
+                <p class="text-muted small">© {{ date('Y') }} Dsolution. All rights reserved.</p>
+
         </div>
     </footer>
+
+    {{-- ✅ ADD BOOTSTRAP JS HERE --}}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

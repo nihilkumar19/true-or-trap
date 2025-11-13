@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
 
 class ArticleOffer extends Model
 {
@@ -38,7 +37,7 @@ class ArticleOffer extends Model
         'status' => 'integer',
     ];
 
-    // 🔹 Relationships
+    // Relationships
     public function category()
     {
         return $this->belongsTo(Category::class);
@@ -54,21 +53,9 @@ class ArticleOffer extends Model
         return $this->hasMany(OfferComment::class, 'offer_id');
     }
 
-    // 🔹 Accessor for subsequent_info (comma separated → array)
+    // Convert "a,b,c" → ["a","b","c"]
     public function getSubsequentArrayAttribute()
     {
         return $this->subsequent_info ? explode(',', $this->subsequent_info) : [];
-    }
-
-    // 🔹 Automatically create slug if not set
-    protected static function boot()
-    {
-        parent::boot();
-
-        static::creating(function ($offer) {
-            if (empty($offer->slug)) {
-                $offer->slug = Str::slug($offer->title) . '-' . Str::random(4);
-            }
-        });
     }
 }

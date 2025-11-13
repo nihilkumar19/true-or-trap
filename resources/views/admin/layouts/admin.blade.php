@@ -104,6 +104,9 @@
         {{-- ✅ NEW LINK: Newsletter Subscribers --}}
         @if (Route::has('admin.newsletters.index'))
             <a href="{{ route('admin.newsletters.index') }}" class="{{ request()->is('admin/newsletters*') ? 'active' : '' }}">Newsletter Subscribers</a>
+
+            <a href="{{ route('admin.banners.index') }}" class="{{ request()->is('admin/banners*') ? 'active' : '' }}">Banners</a>
+
         @endif
     </div>
 

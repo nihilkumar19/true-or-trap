@@ -66,6 +66,9 @@
     {{-- ✅ NEW LINK: Newsletter Subscribers --}}
     <a href="{{ route('admin.newsletters.index') }}" class="{{ request()->is('admin/newsletters*') ? 'active' : '' }}">Newsletter Subscribers</a>
 
+    <a href="{{ route('admin.banners.index') }}" class="{{ request()->is('admin/banners*') ? 'active' : '' }}">Banners</a>
+
+
 </div>
 
 <div class="content-page">

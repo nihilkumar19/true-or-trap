@@ -1,4 +1,5 @@
-@extends('admin.layouts.sidebar')
+@extends('admin.layouts.admin')
+
 @section('title', 'Manage Banners')
 
 @section('content')
