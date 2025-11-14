@@ -8,8 +8,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 
+// Admin Settings Controller
 class SettingController extends Controller
 {
+    // Show settings page
     public function index()
     {
         $settings = [
@@ -25,6 +27,7 @@ class SettingController extends Controller
         return view('admin.settings.index', compact('settings'));
     }
 
+    // Update general settings
     public function update(Request $request)
     {
         $validated = $request->validate([
@@ -54,6 +57,7 @@ class SettingController extends Controller
         return back()->with('success', '✅ Settings updated successfully.');
     }
 
+    // Update admin password
     public function updatePassword(Request $request)
     {
         $validated = $request->validate([

@@ -4,6 +4,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Newsletter;
 use Illuminate\Http\Request;
 
+// Newsletter Subscription Controller 
 class NewsletterController extends Controller {
     public function subscribe(Request $request)
 {

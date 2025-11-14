@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+// Article Offer Model
 class ArticleOffer extends Model
 {
     protected $table = 'article_offers';

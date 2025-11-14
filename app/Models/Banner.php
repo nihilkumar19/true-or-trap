@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Banner extends Model
 {
+    // Banner Model
     protected $fillable = [
         'image',
         'link',

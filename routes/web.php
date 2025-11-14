@@ -30,46 +30,46 @@ Route::get('/', function () {
 // ===========================
 Route::prefix('admin')->name('admin.')->group(function () {
 
-    // 🔐 Login Routes
+    // 🔐 Login Routes 
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
-    // Protected Admin Routes
+    // Protected Admin Routes 
     Route::middleware('auth:admin')->group(function () {
 
-        // Dashboard + Logout
+        // Dashboard + Logout Routes
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-        // Categories CRUD
+        // Categories CRUD 
         Route::resource('categories', CategoryController::class);
 
-        // Subcategories CRUD
+        // Subcategories CRUD 
         Route::resource('subcategories', SubCategoryController::class);
 
-        // Offers CRUD
+        // Offers CRUD 
         Route::resource('offers', ArticleOfferController::class);
 
-        // Comments
+        // Comments Management
         Route::get('comments', [OfferCommentController::class, 'index'])->name('comments.index');
         Route::patch('comments/{comment}', [OfferCommentController::class, 'update'])->name('comments.update');
         Route::delete('comments/{comment}', [OfferCommentController::class, 'destroy'])->name('comments.destroy');
 
-        // Users
+        // Users Management
         Route::get('users', [UserController::class, 'index'])->name('users.index');
         Route::patch('users/{user}', [UserController::class, 'update'])->name('users.update');
         Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 
-        // Settings
+        // Settings Management
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
         Route::post('settings/update-password', [SettingController::class, 'updatePassword'])->name('settings.updatePassword');
 
-        // Newsletters
+        // Newsletters Management
         Route::get('newsletters', [AdminNewsletterController::class, 'index'])->name('newsletters.index');
         Route::delete('newsletters/{newsletter}', [AdminNewsletterController::class, 'destroy'])->name('newsletters.destroy');
 
-        // Banners (CRUD)
+        // Banners (CRUD) - Excluding 'show' Route
         Route::resource('banners', BannerController::class)->except(['show']);
     });
 });
@@ -79,23 +79,23 @@ Route::prefix('admin')->name('admin.')->group(function () {
 // FRONTEND ROUTES
 // ===========================
 
-// SEO Friendly Offer Page
+// SEO Friendly Offer Page Route
 Route::get('/offer/{category}/{slug}', [FrontOfferController::class, 'show'])
     ->name('offer.view');
 
-// Newsletter Subscribe Page (GET)
+// Newsletter Subscribe Page (GET) Route
 Route::get('/subscribe', function () {
     return view('frontend.subscribe');
 });
 
-// Newsletter Submit (POST)
+// Newsletter Submit (POST) Route
 Route::post('/subscribe', [FrontNewsletterController::class, 'subscribe'])
     ->name('newsletter.subscribe');
 
-//Home Page Bannners
+//Home Page Bannners and Offers 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Static Legal Pages
+// Static Legal Pages for About, Terms, Privacy, Contact
 Route::get('/about', [PageController::class, 'about'])->name('page.about');
 Route::get('/terms', [PageController::class, 'terms'])->name('page.terms');
 Route::get('/privacy', [PageController::class, 'privacy'])->name('page.privacy');

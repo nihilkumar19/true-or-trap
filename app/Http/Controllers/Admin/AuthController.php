@@ -8,13 +8,16 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Admin;
 use Illuminate\Support\Facades\Hash;
 
+// Admin Authentication Controller
 class AuthController extends Controller
 {
+    // Show login form
     public function showLogin()
     {
         return view('admin.auth.login');
     }
 
+    // Admin login
     public function login(Request $request)
     {
         $request->validate([
@@ -29,6 +32,7 @@ class AuthController extends Controller
         return back()->withErrors(['email' => 'Invalid credentials']);
     }
 
+    // Admin logout
     public function logout(Request $request)
 {
     Auth::guard('admin')->logout();

@@ -56,7 +56,7 @@
              <a href="{{ route('page.contact') }}">Contact Us</a>
             </p>
 
-                <p class="text-muted small">© {{ date('Y') }} Dsolution. All rights reserved.</p>
+                <p class="text-muted small">© {{ date('Y') }} DSolution. All rights reserved.</p>
 
         </div>
     </footer>

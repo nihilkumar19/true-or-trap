@@ -8,6 +8,6 @@
 
     <p>Email: <a href="mailto:info@offerproofs.com">info@offerproofs.com</a></p>
 
-    <p>If you want us to verify an offer, promotion, or advertisement, feel free to contact.</p>
+    <p>If you want us to verify an offer, promotion, or advertisement, feel free to contact with us.</p>
 </div>
 @endsection

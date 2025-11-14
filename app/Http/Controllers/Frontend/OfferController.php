@@ -11,6 +11,8 @@ class OfferController extends Controller
      * Show single offer by SEO-friendly slug.
      * Example: /{category}/{slug}
      */
+
+    // Show single offer
     public function show($categorySlug, $slug)
     {
         $offer = ArticleOffer::with('category')
