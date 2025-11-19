@@ -20,10 +20,21 @@
 <body>
     {{-- 🧭 Navbar --}}
     <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="/">OfferProofs</a>
-        </div>
-    </nav>
+    <div class="container d-flex justify-content-between align-items-center">
+        
+        <!-- Left: Brand -->
+        <a class="navbar-brand" href="/">
+            OfferProofs
+        </a>
+
+        <!-- Right: Subscribe Button -->
+        <a href="{{ url('/subscribe') }}" class="btn btn-outline-light btn-sm">
+            Subscribe
+        </a>
+
+    </div>
+</nav>
+
 
     {{-- 🌐 Page Content --}}
     <main class="py-4">
@@ -63,5 +74,7 @@
 
     {{-- ✅ ADD BOOTSTRAP JS HERE --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+
 </body>
 </html>

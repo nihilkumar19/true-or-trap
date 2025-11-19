@@ -19,6 +19,8 @@ use App\Http\Controllers\Frontend\OfferController as FrontOfferController;
 use App\Http\Controllers\Frontend\NewsletterController as FrontNewsletterController;
 use App\Http\Controllers\Frontend\HomeController ;  // ✅ FIXED;
 use App\Http\Controllers\Frontend\PageController;  // ✅ FIXED;
+use App\Http\Controllers\Frontend\CategoryController as FrontCategoryController;
+use App\Http\Controllers\Frontend\ListingController as FrontListingController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -79,25 +81,26 @@ Route::prefix('admin')->name('admin.')->group(function () {
 // FRONTEND ROUTES
 // ===========================
 
-// SEO Friendly Offer Page Route
-Route::get('/offer/{category}/{slug}', [FrontOfferController::class, 'show'])
-    ->name('offer.view');
-
-// Newsletter Subscribe Page (GET) Route
-Route::get('/subscribe', function () {
-    return view('frontend.subscribe');
-});
-
-// Newsletter Submit (POST) Route
-Route::post('/subscribe', [FrontNewsletterController::class, 'subscribe'])
-    ->name('newsletter.subscribe');
-
-//Home Page Bannners and Offers 
+// 1. Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Static Legal Pages for About, Terms, Privacy, Contact
+// 2. Category (must be before offer)
+Route::get('/category/{slug}', [FrontCategoryController::class, 'show'])->name('category.show');
+
+// 3. Offer Page
+Route::get('/offer/{category}/{slug}', [FrontOfferController::class, 'show'])->name('offer.view');
+
+// 4. Newsletter
+Route::get('/subscribe', function () { return view('frontend.subscribe'); });
+Route::post('/subscribe', [FrontNewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
+
+// 5. Listing
+Route::get('/offers', [FrontListingController::class, 'index'])->name('offers.index');
+
+// 6. Static Pages
 Route::get('/about', [PageController::class, 'about'])->name('page.about');
 Route::get('/terms', [PageController::class, 'terms'])->name('page.terms');
 Route::get('/privacy', [PageController::class, 'privacy'])->name('page.privacy');
 Route::get('/contact', [PageController::class, 'contact'])->name('page.contact');
+
 

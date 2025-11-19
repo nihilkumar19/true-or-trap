@@ -1,45 +1,45 @@
 @extends('layouts.frontend')
 
-@section('title', 'Home')
+@section('title','Home')
 
 @section('content')
+<div class="container py-4">
+    {{-- Banner carousel --}}
+    @include('frontend.partials.banner_carousel', ['banners' => $banners])
 
-<div class="container mt-4">
-
-    {{-- === BANNER CAROUSEL === --}}
-    @if($banners->count() > 0)
-        <div id="bannerCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
-            
-            <div class="carousel-inner">
-
-                @foreach($banners as $index => $banner)
-                    <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
-                        <a href="{{ $banner->link ?? '#' }}">
-                            <img src="{{ asset($banner->image) }}" class="d-block w-100" 
-                                 style="height: 350px; object-fit: cover; border-radius: 10px;">
-                        </a>
-                    </div>
-                @endforeach
-
-            </div>
-
-            {{-- Carousel controls --}}
-            <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon"></span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon"></span>
-            </button>
-
+    {{-- Categories --}}
+    <section class="mt-4">
+        <h4>Categories</h4>
+        <div class="row">
+            @foreach($categories as $cat)
+                <div class="col-6 col-md-3 mb-3">
+                    <a href="{{ route('category.show', $cat->slug) }}" class="text-decoration-none text-dark d-block p-2 bg-white rounded shadow-sm">
+                        @if($cat->icon)
+                            <img src="{{ asset($cat->icon) }}" width="40" class="me-2" alt="{{ $cat->name }}">
+                        @endif
+                        <strong>{{ $cat->name }}</strong>
+                    </a>
+                </div>
+            @endforeach
         </div>
-    @endif
+    </section>
 
+    {{-- Latest --}}
+    @include('frontend.partials.section_list', ['title' => 'Latest Posts', 'items' => $latest, 'viewAllUrl' => route('offers.index') . '?sort=latest'])
 
-    <h2 class="mt-4 mb-3">Latest Offers</h2>
+    {{-- True Offers last 7 days --}}
+    @include('frontend.partials.section_list', ['title' => 'Current True Offers', 'items' => $trueOffers, 'viewAllUrl' => route('offers.index') . '?final=1'])
 
-    {{-- You can load offers here too --}}
-    <p>Homepage content coming here…</p>
+    {{-- This Week Trending --}}
+    @include('frontend.partials.section_list', ['title' => 'This Week Trending', 'items' => $trendingWeek, 'viewAllUrl' => route('offers.index') . '?sort=views'])
 
+    {{-- This Month Trending --}}
+    @include('frontend.partials.section_list', ['title' => 'This Month Trending', 'items' => $trendingMonth, 'viewAllUrl' => route('offers.index') . '?sort=views'])
+
+    {{-- Top True Offers --}}
+    @include('frontend.partials.section_list', ['title' => 'Top True Offers', 'items' => $topTrue, 'viewAllUrl' => route('offers.index') . '?final=1&sort=views'])
+
+    {{-- Top False Offers --}}
+    @include('frontend.partials.section_list', ['title' => 'Top False Offers', 'items' => $topFalse, 'viewAllUrl' => route('offers.index') . '?final=2&sort=views'])
 </div>
-
 @endsection
