@@ -1,6 +1,7 @@
 <div class="card h-100">
     @if($o->thumbnail)
-        <img src="{{ asset($o->thumbnail) }}" class="card-img-top" style="height:140px;object-fit:cover;">
+        <img src="{{ asset($o->thumbnail) }}" class="card-img-top"
+             style="height:150px;object-fit:cover;">
     @endif
 
     <div class="card-body">
@@ -10,12 +11,14 @@
             </a>
         </h6>
 
-        <p class="small text-muted mb-2">{{ $o->category->name }}</p>
+        <p class="small text-muted">
+            {{ $o->category->name }}
+        </p>
 
-        <div class="d-flex justify-content-between align-items-center">
-            <small class="text-muted">Views: {{ $o->views }}</small>
+        <div class="d-flex justify-content-between">
+            <span class="text-muted small">Views: {{ $o->views }}</span>
 
-            <small class="badge bg-{{ 
+            <span class="badge bg-{{ 
                 $o->final_statement == 1 ? 'success' :
                 ($o->final_statement == 2 ? 'danger' : 'warning') 
             }}">
@@ -23,7 +26,7 @@
                     $o->final_statement == 1 ? 'True' :
                     ($o->final_statement == 2 ? 'False' : 'Verifying')
                 }}
-            </small>
+            </span>
         </div>
     </div>
 </div>

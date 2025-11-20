@@ -17,13 +17,14 @@ class CategoryController extends Controller
                   ->where('is_enabled', true)
                   ->where('status', 1);
 
-        // search within category
+        // 🔍 Search within category
         if ($request->filled('q')) {
             $query->where('title', 'like', '%' . $request->q . '%');
         }
 
-        // sort
+        // 🔽 Sorting
         $sort = $request->get('sort', 'latest');
+
         if ($sort === 'views') {
             $query->orderByDesc('views');
         } else {
