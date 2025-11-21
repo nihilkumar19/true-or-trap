@@ -90,7 +90,7 @@
     <div class="sidebar">
         <a href="{{ route('admin.dashboard') }}" class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">Dashboard</a>
         <a href="{{ route('admin.categories.index') }}" class="{{ request()->is('admin/categories*') ? 'active' : '' }}">Categories</a>
-        <a href="{{ route('admin.subcategories.index') }}" class="{{ request()->is('admin/subcategories*') ? 'active' : '' }}">Sub Categories</a>
+       
         <a href="{{ route('admin.offers.index') }}" class="{{ request()->is('admin/offers*') ? 'active' : '' }}">Offers</a>
 
         {{-- ✅ Safe route check to prevent disappearance --}}

@@ -21,6 +21,8 @@ use App\Http\Controllers\Frontend\HomeController ;  // ✅ FIXED;
 use App\Http\Controllers\Frontend\PageController;  // ✅ FIXED;
 use App\Http\Controllers\Frontend\CategoryController as FrontCategoryController;
 use App\Http\Controllers\Frontend\ListingController as FrontListingController;
+use App\Http\Controllers\Frontend\OfferCommentController as FrontOfferCommentController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -89,6 +91,10 @@ Route::get('/category/{slug}', [FrontCategoryController::class, 'show'])->name('
 
 // 3. Offer Page
 Route::get('/offer/{category}/{slug}', [FrontOfferController::class, 'show'])->name('offer.view');
+
+// 3b. Offer Comment Submit (frontend)
+Route::post('/offer/{offer}/comment', [FrontOfferCommentController::class, 'store'])
+    ->name('offer.comment.store');
 
 // 4. Newsletter
 Route::get('/subscribe', function () { return view('frontend.subscribe'); });

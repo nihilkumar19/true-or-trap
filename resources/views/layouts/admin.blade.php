@@ -59,7 +59,7 @@
 
     <a href="{{ route('admin.categories.index') }}" class="{{ request()->is('admin/categories*') ? 'active':'' }}">Categories</a>
 
-    <a href="{{ route('admin.subcategories.index') }}" class="{{ request()->is('admin/subcategories*') ? 'active':'' }}">Sub Categories</a>
+   
 
     <a href="{{ route('admin.offers.index') }}" class="{{ request()->is('admin/offers*') ? 'active' : '' }}">Offers</a>
 
