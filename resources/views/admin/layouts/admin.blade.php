@@ -14,7 +14,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        /* ===== Navbar ===== */
+        /* ===== Top Navbar ===== */
         .navbar-top {
             position: fixed;
             top: 0;
@@ -78,64 +78,108 @@
 
 <body>
 
+{{-- ====================== --}}
+{{-- TOP NAVBAR --}}
+{{-- ====================== --}}
 <nav class="navbar-top text-white">
     <span class="fw-bold">Admin Panel</span>
+
     <form action="{{ route('admin.logout') }}" method="POST" class="m-0">
         @csrf
         <button class="btn btn-sm btn-danger">Logout</button>
     </form>
 </nav>
 
-<!-- Sidebar -->
+
+{{-- ====================== --}}
+{{-- SIDEBAR --}}
+{{-- ====================== --}}
 <div class="sidebar">
 
-    <a href="{{ route('admin.dashboard') }}" class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
+    <a href="{{ route('admin.dashboard') }}"
+       class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
         Dashboard
     </a>
 
-    <a href="{{ route('admin.categories.index') }}" class="{{ request()->is('admin/categories*') ? 'active' : '' }}">
+    <a href="{{ route('admin.categories.index') }}"
+       class="{{ request()->is('admin/categories*') ? 'active' : '' }}">
         Categories
     </a>
 
-    <a href="{{ route('admin.offers.index') }}" class="{{ request()->is('admin/offers*') ? 'active' : '' }}">
+    <a href="{{ route('admin.offers.index') }}"
+       class="{{ request()->is('admin/offers*') ? 'active' : '' }}">
         Offers
     </a>
 
     @if (Route::has('admin.comments.index'))
-        <a href="{{ route('admin.comments.index') }}" class="{{ request()->is('admin/comments*') ? 'active' : '' }}">
+        <a href="{{ route('admin.comments.index') }}"
+           class="{{ request()->is('admin/comments*') ? 'active' : '' }}">
             Comments
         </a>
     @endif
 
-    <a href="{{ route('admin.users.index') }}" class="{{ request()->is('admin/users*') ? 'active' : '' }}">
+    <a href="{{ route('admin.users.index') }}"
+       class="{{ request()->is('admin/users*') ? 'active' : '' }}">
         Users
     </a>
 
-    <a href="{{ route('admin.settings.index') }}" class="{{ request()->is('admin/settings*') ? 'active' : '' }}">
+    {{-- ⭐ SELLER REQUESTS --}}
+    @if (Route::has('admin.seller-requests.index'))
+        <a href="{{ route('admin.seller-requests.index') }}"
+           class="{{ request()->is('admin/seller-requests*') ? 'active' : '' }}">
+            Seller Requests
+        </a>
+    @endif
+
+    {{-- ⭐ REPORTS --}}
+    @if (Route::has('admin.reports.index'))
+        <a href="{{ route('admin.reports.index') }}"
+           class="{{ request()->is('admin/reports*') ? 'active' : '' }}">
+            Reports
+        </a>
+    @endif
+
+    <a href="{{ route('admin.settings.index') }}"
+       class="{{ request()->is('admin/settings*') ? 'active' : '' }}">
         Settings
     </a>
 
     @if (Route::has('admin.newsletters.index'))
-        <a href="{{ route('admin.newsletters.index') }}" class="{{ request()->is('admin/newsletters*') ? 'active' : '' }}">
+        <a href="{{ route('admin.newsletters.index') }}"
+           class="{{ request()->is('admin/newsletters*') ? 'active' : '' }}">
             Newsletter Subscribers
         </a>
     @endif
 
     @if (Route::has('admin.banners.index'))
-        <a href="{{ route('admin.banners.index') }}" class="{{ request()->is('admin/banners*') ? 'active' : '' }}">
+        <a href="{{ route('admin.banners.index') }}"
+           class="{{ request()->is('admin/banners*') ? 'active' : '' }}">
             Banners
         </a>
     @endif
 
-    {{-- ⭐ ADD SUBSCRIPTION PLANS MENU --}}
+    {{-- ⭐ SUBSCRIPTION PLANS --}}
     @if (Route::has('admin.plans.index'))
-        <a href="{{ route('admin.plans.index') }}" class="{{ request()->is('admin/plans*') ? 'active' : '' }}">
+        <a href="{{ route('admin.plans.index') }}"
+           class="{{ request()->is('admin/plans*') ? 'active' : '' }}">
             Subscription Plans
+        </a>
+    @endif
+
+    {{-- ⭐ USER SUBSCRIPTIONS --}}
+    @if (Route::has('admin.subscriptions.index'))
+        <a href="{{ route('admin.subscriptions.index') }}"
+           class="{{ request()->is('admin/subscriptions*') ? 'active' : '' }}">
+            Subscriptions
         </a>
     @endif
 
 </div>
 
+
+{{-- ====================== --}}
+{{-- MAIN CONTENT --}}
+{{-- ====================== --}}
 <div class="content-page">
     @yield('content')
 

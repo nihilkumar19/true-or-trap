@@ -25,6 +25,7 @@ class User extends Authenticatable
     'login_type',
     'is_blocked',
     'google_id',
+    'is_elite',
 ];
 
     /**
@@ -45,5 +46,11 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'is_elite' => 'boolean',
     ];
+
+    public function subscriptions()
+    {
+        return $this->hasMany(Subscription::class);
+    }
 }

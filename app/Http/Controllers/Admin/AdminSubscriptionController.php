@@ -20,26 +20,22 @@ class AdminSubscriptionController extends Controller
     }
 
     public function approve($id)
-    {
-        $sub = Subscription::findOrFail($id);
+{
+    Subscription::where('id', $id)->update([
+        'status' => 'active',
+        'approved_on' => now(),
+        'valid_till' => now()->addDays($sub->plan->duration_days)
+    ]);
 
-        $sub->status = 'approved';
-        $sub->approved_on = now();
-        $sub->valid_till = now()->addDays($sub->plan->duration);
-        $sub->save();
-
-        // mark user as elite
-        $sub->user->update(['is_elite' => 1]);
-
-        return back()->with('success', 'Subscription Approved & Elite Activated.');
-    }
-
-    public function reject($id)
-    {
-        $sub = Subscription::findOrFail($id);
-        $sub->status = 'rejected';
-        $sub->save();
-
-        return back()->with('success', 'Subscription Rejected.');
-    }
+    return back()->with('success', 'Subscription Approved');
 }
+
+public function reject($id)
+{
+    Subscription::where('id', $id)->update([
+        'status' => 'rejected'
+    ]);
+
+    return back()->with('error', 'Subscription Rejected');
+}
+};

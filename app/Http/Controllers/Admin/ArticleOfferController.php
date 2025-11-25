@@ -87,6 +87,7 @@ class ArticleOfferController extends Controller
             'trending_week'    => 'nullable|boolean',
             'trending_month'   => 'nullable|boolean',
             'is_enabled'       => 'nullable|boolean',
+            'is_elite_content' => 'nullable|boolean',   // ⭐ NEW
             'subsequent_info'  => 'nullable|array',
             'subsequent_info.*'=> 'string',
             'display_order'    => 'nullable|integer',
@@ -94,7 +95,7 @@ class ArticleOfferController extends Controller
             'seo_description'  => 'nullable|string|max:500',
         ]);
 
-        // ⭐ Trending Logic (ONLY One Allowed)
+        // ⭐ Trending Logic
         if ($request->trending_week) {
             $data['trending_week'] = 1;
             $data['trending_month'] = 0;
@@ -105,6 +106,9 @@ class ArticleOfferController extends Controller
             $data['trending_week'] = 0;
             $data['trending_month'] = 0;
         }
+
+        // ⭐ Elite Content
+        $data['is_elite_content'] = (bool)($data['is_elite_content'] ?? false);
 
         // Slug
         $data['slug'] = $this->makeSlug($data['title']);
@@ -153,70 +157,88 @@ class ArticleOfferController extends Controller
     }
 
     /** Update offer */
-   public function update(Request $request, ArticleOffer $offer)
-{
-    $data = $request->validate([
-        'title'            => 'required|string|max:255',
-        'category_id'      => 'required|exists:categories,id',
-        'social_link'      => 'nullable|url|max:1000',
-        'thumbnail'        => 'nullable|image|max:4096',
-        'description'      => 'nullable|string',
-        'final_statement'  => 'required|in:1,2,3',
-        'subsequent_info'  => 'nullable|array',
-        'seo_title'        => 'nullable|string|max:255',
-        'seo_description'  => 'nullable|string|max:500',
-        'display_order'    => 'nullable|integer',
-        'is_enabled'       => 'nullable|boolean',
-        'trending_type'    => 'nullable|string'
-    ]);
+    public function update(Request $request, ArticleOffer $offer)
+    {
+        $data = $request->validate([
+            'title'            => 'required|string|max:255',
+            'category_id'      => 'required|exists:categories,id',
+            'social_link'      => 'nullable|url|max:1000',
+            'thumbnail'        => 'nullable|image|max:4096',
+            'description'      => 'nullable|string',
+            'final_statement'  => 'required|in:1,2,3',
+            'subsequent_info'  => 'nullable|array',
+            'seo_title'        => 'nullable|string|max:255',
+            'seo_description'  => 'nullable|string|max:500',
+            'display_order'    => 'nullable|integer',
+            'is_enabled'       => 'nullable|boolean',
+            'is_elite_content' => 'nullable|boolean',   // ⭐ NEW
+            'trending_type'    => 'nullable|string'
+        ]);
 
-    /** ⭐ Trending Logic — supports RADIO buttons */
-    $type = $request->input('trending_type', 'none');
+        // ⭐ Trending Logic
+        $type = $request->input('trending_type', 'none');
 
-    if ($type === 'week') {
-        $data['trending_week'] = 1;
-        $data['trending_month'] = 0;
-    } elseif ($type === 'month') {
-        $data['trending_week'] = 0;
-        $data['trending_month'] = 1;
-    } else {
-        $data['trending_week'] = 0;
-        $data['trending_month'] = 0;
-    }
-
-    /** Update slug only if title changed */
-    if ($offer->title !== $data['title']) {
-        $data['slug'] = $this->makeSlug($data['title'], $offer->id);
-    }
-
-    /** Thumbnail replacement */
-    if ($request->hasFile('thumbnail')) {
-
-        // delete old
-        if ($offer->thumbnail && File::exists(public_path($offer->thumbnail))) {
-            File::delete(public_path($offer->thumbnail));
+        if ($type === 'week') {
+            $data['trending_week'] = 1;
+            $data['trending_month'] = 0;
+        } elseif ($type === 'month') {
+            $data['trending_week'] = 0;
+            $data['trending_month'] = 1;
+        } else {
+            $data['trending_week'] = 0;
+            $data['trending_month'] = 0;
         }
 
-        $file = $request->file('thumbnail');
-        $name = time().'_'.$file->getClientOriginalName();
-        $file->move(public_path('uploads/articles'), $name);
+        // ⭐ Elite Content
+        $data['is_elite_content'] = (bool)($data['is_elite_content'] ?? false);
 
-        $data['thumbnail'] = 'uploads/articles/'.$name;
+        // Update slug only if title changed
+        if ($offer->title !== $data['title']) {
+            $data['slug'] = $this->makeSlug($data['title'], $offer->id);
+        }
+
+        // Thumbnail replacement
+        if ($request->hasFile('thumbnail')) {
+
+            if ($offer->thumbnail && File::exists(public_path($offer->thumbnail))) {
+                File::delete(public_path($offer->thumbnail));
+            }
+
+            $file = $request->file('thumbnail');
+            $name = time().'_'.$file->getClientOriginalName();
+            $file->move(public_path('uploads/articles'), $name);
+
+            $data['thumbnail'] = 'uploads/articles/'.$name;
+        }
+
+        // Convert tags to CSV
+        $data['subsequent_info'] = !empty($data['subsequent_info'])
+            ? implode(',', $data['subsequent_info'])
+            : null;
+
+        // Defaults
+        $data['is_enabled'] = (bool)($data['is_enabled'] ?? true);
+        $data['display_order'] = $data['display_order'] ?? $offer->display_order;
+
+        // SAVE
+        $offer->update($data);
+
+        return redirect()->route('admin.offers.index')
+            ->with('success', 'Offer updated successfully.');
+    }
+    public function destroy($id)
+{
+    $offer = ArticleOffer::findOrFail($id);
+
+    // delete image if exists
+    if ($offer->image && file_exists(public_path($offer->image))) {
+        @unlink(public_path($offer->image));
     }
 
-    /** Convert tags to CSV */
-    $data['subsequent_info'] = !empty($data['subsequent_info'])
-        ? implode(',', $data['subsequent_info'])
-        : null;
-
-    /** Defaults */
-    $data['is_enabled'] = (bool)($data['is_enabled'] ?? true);
-    $data['display_order'] = $data['display_order'] ?? $offer->display_order;
-
-    /** SAVE */
-    $offer->update($data);
+    $offer->delete();
 
     return redirect()->route('admin.offers.index')
-        ->with('success', 'Offer updated successfully.');
+        ->with('success', 'Offer deleted successfully.');
 }
+
 }

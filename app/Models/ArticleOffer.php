@@ -19,6 +19,7 @@ class ArticleOffer extends Model
         'thumbnail',
         'description',
         'final_statement',
+        'is_elite_content', // 👈 NEW
         'trending_week',
         'trending_month',
         'is_enabled',
@@ -30,6 +31,7 @@ class ArticleOffer extends Model
     ];
 
     protected $casts = [
+        'is_elite_content' => 'boolean',
         'trending_week' => 'boolean',
         'trending_month' => 'boolean',
         'is_enabled' => 'boolean',

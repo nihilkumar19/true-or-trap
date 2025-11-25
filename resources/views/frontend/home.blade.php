@@ -38,6 +38,15 @@
     </section>
 
     {{-- ==================== --}}
+    {{-- 🤝 SELLER COLLABORATION CTA (NEW) --}}
+    {{-- ==================== --}}
+    <div class="text-center mt-4 mb-5">
+        <a href="{{ route('seller.form') }}" class="btn btn-warning btn-lg fw-bold px-4">
+            🤝 Partner with Us — For Sellers
+        </a>
+    </div>
+
+    {{-- ==================== --}}
     {{-- 📰 LATEST POSTS --}}
     {{-- ==================== --}}
     @include('frontend.partials.section_list', [

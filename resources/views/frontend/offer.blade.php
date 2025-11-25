@@ -59,6 +59,31 @@ use Illuminate\Support\Str;
                 @endif
             </div>
 
+            {{-- ⭐⭐⭐ ELITE LOCK BLOCK (inserted here) ⭐⭐⭐ --}}
+            @if($locked ?? false)
+                <div class="alert alert-warning mt-3">
+                    🔒 This post is for <strong>Elite members</strong> only.
+                    @guest
+                        <br> Please <a href="{{ route('google.login') }}">login with Google</a> and request Elite access.
+                    @else
+                        <br>
+                        <a href="{{ route('plans.index') }}" class="btn btn-sm btn-primary mt-2">
+                            Subscribe Now
+                        </a>
+                    @endguest
+                </div>
+
+                {{-- PREVIEW ONLY --}}
+                <div class="mt-3 mb-5">
+                    <p class="text-muted">Preview:</p>
+                    {!! Str::limit(strip_tags($offer->description), 180) !!}
+                </div>
+
+                {{-- STOP THE REST OF THE PAGE --}}
+                @php return; @endphp
+            @endif
+            {{-- ⭐⭐⭐ END ELITE LOCK BLOCK ⭐⭐⭐ --}}
+
             {{-- Social Media Link --}}
             @if($offer->social_link)
 

@@ -12,64 +12,81 @@ use Carbon\Carbon;
 class SubscriptionController extends Controller
 {
     /**
-     * Show all available plans
+     * SHOW ALL AVAILABLE PLANS (Paid + Elite)
      */
     public function index()
     {
-        $plans = SubscriptionPlan::where('is_active', true)->orderBy('price')->get();
+        $plans = SubscriptionPlan::where('is_active', true)
+            ->orderBy('price')
+            ->get();
 
         $user = Auth::user();
         $currentSubscription = null;
+        $existing = null;
 
         if ($user) {
+            // Get user's active paid plan
             $currentSubscription = Subscription::where('user_id', $user->id)
                 ->where('status', 'active')
                 ->orderByDesc('id')
                 ->first();
+
+            // Get latest ANY subscription (paid or elite)
+            $existing = Subscription::where('user_id', $user->id)
+                ->orderByDesc('id')
+                ->first();
         }
 
-        return view('frontend.plans', compact('plans', 'currentSubscription'));
+        return view('frontend.plans',
+            compact('plans', 'currentSubscription', 'user', 'existing')
+        );
     }
 
 
+
     /**
-     * STEP 1 → Purchase PAGE (summary page)
+     * PAID SUBSCRIPTION — Purchase Page
      */
     public function purchasePage($planId)
     {
         $plan = SubscriptionPlan::findOrFail($planId);
-
         return view('frontend.purchase', compact('plan'));
     }
 
 
+
     /**
-     * STEP 2 → Confirm Purchase (save in DB)
+     * PAID SUBSCRIPTION — Purchase Confirm (Auto Activate)
      */
-    public function purchaseConfirm($planId)
+    public function purchaseConfirm(Request $request, SubscriptionPlan $plan)
     {
-        $plan = SubscriptionPlan::findOrFail($planId);
         $user = Auth::user();
 
         if (!$user) {
             return redirect()->route('google.login');
         }
 
-        // Cancel previous active subscriptions
+        // Expire old active subscriptions
         Subscription::where('user_id', $user->id)
             ->where('status', 'active')
+            ->where('valid_till', '<', now())
             ->update(['status' => 'expired']);
 
-        // Create new subscription
+        // Activate new plan
         $today = Carbon::today();
-        $endDate = (clone $today)->addDays($plan->duration_days);
+        $endDate = $today->clone()->addDays($plan->duration_days);
 
         Subscription::create([
-            'user_id'   => $user->id,
-            'plan_id'   => $plan->id,
-            'status'    => 'active',
-            'starts_at' => $today,
-            'ends_at'   => $endDate,
+            'user_id'      => $user->id,
+            'plan_id'      => $plan->id,
+            'plan_name'    => $plan->name, // store readable plan name
+            'duration'     => $plan->duration_days . ' Days',
+            'status'       => 'active',
+            'starts_at'    => $today,
+            'ends_at'      => $endDate,
+            'valid_till'   => $endDate,
+            'requested_on' => now(),
+            'approved_on'  => now(),
         ]);
 
         return redirect()->route('user.myplan')
@@ -77,8 +94,9 @@ class SubscriptionController extends Controller
     }
 
 
+
     /**
-     * USER → My Plan Page
+     * USER → View Current Plan
      */
     public function myPlan()
     {
@@ -89,5 +107,49 @@ class SubscriptionController extends Controller
             ->first();
 
         return view('frontend.my-plan', compact('subscription'));
+    }
+
+
+
+    /* ============================================================================
+        ⭐ ELITE MEMBERSHIP — BASIC MANUAL REQUEST
+       ============================================================================ */
+
+    /**
+     * Show Elite Request Form
+     */
+    public function showForm()
+    {
+        $user = Auth::user();
+        $existing = $user->subscriptions()->latest()->first();
+
+        return view('frontend.plans', compact('user', 'existing'));
+    }
+
+
+
+    /**
+     * Save Elite Request (Pending)
+     */
+    public function store(Request $request)
+    {
+        $user = Auth::user();
+
+        $data = $request->validate([
+            'plan_name' => 'required|string|max:100',
+            'duration'  => 'required|string|max:50',
+            'reason'    => 'nullable|string|max:1000',
+        ]);
+
+        Subscription::create([
+            'user_id'      => $user->id,
+            'plan_name'    => $data['plan_name'],
+            'duration'     => $data['duration'],
+            'reason'       => $data['reason'], // ⭐ FIX: Save reason
+            'status'       => 'Pending',
+            'requested_on' => now(),
+        ]);
+
+        return back()->with('success', 'Your subscription request has been sent. We will review and upgrade your account manually.');
     }
 }

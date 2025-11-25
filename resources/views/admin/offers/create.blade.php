@@ -32,7 +32,9 @@
             <select name="category_id" class="form-select" required>
                 <option value="">Select Category</option>
                 @foreach($categories as $c)
-                    <option value="{{ $c->id }}" {{ old('category_id')==$c->id ? 'selected':'' }}>{{ $c->name }}</option>
+                    <option value="{{ $c->id }}" {{ old('category_id')==$c->id ? 'selected':'' }}>
+                        {{ $c->name }}
+                    </option>
                 @endforeach
             </select>
         </div>
@@ -83,42 +85,52 @@
         </div>
 
         {{-- Trending Selection --}}
-<div class="row mb-3">
-    <label class="form-label">Trending Type:</label>
+        <div class="row mb-3">
+            <label class="form-label">Trending Type:</label>
 
-    <div class="col-md-4">
-        <div class="form-check">
-            <input type="radio" name="trending_type" value="week"
-                   class="form-check-input"
-                   {{ old('trending_type', $offer->trending_week ? 'week' : ($offer->trending_month ? 'month' : 'none'))=='week' ? 'checked' : '' }}>
-            <label class="form-check-label">This Week Trending</label>
+            <div class="col-md-4">
+                <div class="form-check">
+                    <input type="radio" name="trending_type" value="week"
+                           class="form-check-input"
+                           {{ old('trending_type','none')=='week' ? 'checked' : '' }}>
+                    <label class="form-check-label">This Week Trending</label>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-check">
+                    <input type="radio" name="trending_type" value="month"
+                           class="form-check-input"
+                           {{ old('trending_type','none')=='month' ? 'checked' : '' }}>
+                    <label class="form-check-label">This Month Trending</label>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-check">
+                    <input type="radio" name="trending_type" value="none"
+                           class="form-check-input"
+                           {{ old('trending_type','none')=='none' ? 'checked' : '' }}>
+                    <label class="form-check-label">Not Trending</label>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <div class="col-md-4">
+        {{-- Enable Post --}}
         <div class="form-check">
-            <input type="radio" name="trending_type" value="month"
+            <input type="checkbox" name="is_enabled" value="1"
                    class="form-check-input"
-                   {{ old('trending_type', $offer->trending_month ? 'month' : 'none')=='month' ? 'checked' : '' }}>
-            <label class="form-check-label">This Month Trending</label>
+                   {{ old('is_enabled',1) ? 'checked':'' }}>
+            <label class="form-check-label">Enable Post</label>
         </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="form-check">
-            <input type="radio" name="trending_type" value="none"
+        {{-- Elite Content (Locked) --}}
+        <div class="form-check mt-3">
+            <input type="checkbox" name="is_elite_content" value="1"
                    class="form-check-input"
-                   {{ old('trending_type','none')=='none' ? 'checked' : '' }}>
-            <label class="form-check-label">Not Trending</label>
+                   {{ old('is_elite_content') ? 'checked' : '' }}>
+            <label class="form-check-label">Elite Content (locked)</label>
         </div>
-    </div>
-</div>
-
-{{-- Enable Post --}}
-<div class="form-check">
-    <input type="checkbox" name="is_enabled" value="1" class="form-check-input" {{ old('is_enabled',1) ? 'checked':'' }}>
-    <label class="form-check-label">Enable Post</label>
-</div>
 
         {{-- 🔥 SEO FIELDS --}}
         <h4 class="mt-4">SEO Settings</h4>

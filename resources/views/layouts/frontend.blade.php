@@ -14,7 +14,7 @@
     {{-- Custom CSS --}}
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
 
-    {{-- Google Analytics (Optional) --}}
+    {{-- Google Analytics --}}
     @if(config('app.google_analytics_id'))
         <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('app.google_analytics_id') }}"></script>
         <script>
@@ -48,6 +48,13 @@
 
             <ul class="navbar-nav align-items-center gap-2">
 
+                <!-- ⭐ Report Offer Button -->
+                <li class="nav-item">
+                    <a href="{{ route('report.form') }}" class="btn btn-warning btn-sm">
+                        Report Offer
+                    </a>
+                </li>
+
                 <!-- Plans Button -->
                 <li class="nav-item">
                     <a href="{{ route('plans.index') }}" class="btn btn-outline-light btn-sm">
@@ -63,6 +70,12 @@
                 </li>
 
                 @auth
+
+                    {{-- ⭐ Elite Badge --}}
+                    @if(Auth::user()->is_elite)
+                        <span class="badge bg-warning text-dark me-2">Elite</span>
+                    @endif
+
                     <!-- User Dropdown -->
                     <li class="nav-item dropdown">
                         <a class="btn btn-light btn-sm dropdown-toggle" href="#" data-bs-toggle="dropdown">
@@ -123,11 +136,12 @@
     <div class="container text-center">
 
         <p class="mt-4">
-            <a href="{{ route('page.about') }}">About</a> |
-            <a href="{{ route('page.terms') }}">Terms & Conditions</a> |
-            <a href="{{ route('page.privacy') }}">Privacy Policy</a> |
-            <a href="{{ route('page.contact') }}">Contact Us</a>
-        </p>
+    <a href="{{ route('page.about') }}">About</a> |
+    <a href="{{ route('page.terms') }}">Terms & Conditions</a> |
+    <a href="{{ route('page.privacy') }}">Privacy Policy</a> |
+    <a href="{{ route('page.contact') }}">Contact Us</a> |
+    <a href="{{ route('seller.form') }}">For Sellers</a>
+</p>
 
         <p class="text-muted small">
             © {{ date('Y') }} DSolution. All rights reserved.
