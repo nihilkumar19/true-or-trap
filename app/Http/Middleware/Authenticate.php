@@ -11,16 +11,17 @@ class Authenticate extends Middleware
      * Get the path the user should be redirected to when they are not authenticated.
      */
     protected function redirectTo(Request $request): ?string
-    {
-        if (! $request->expectsJson()) {
+{
+    if (! $request->expectsJson()) {
 
-            if ($request->is('admin/*')) {
-                return route('admin.login');
-            }
-
-            return route('login');
+        if ($request->is('admin/*')) {
+            return route('admin.login');
         }
-        
-        return null;
+
+        return route('google.login'); // FIXED
     }
+    
+    return null;
+}
+
 }

@@ -51,7 +51,8 @@
             transition: 0.2s;
         }
 
-        .sidebar a:hover, .sidebar a.active {
+        .sidebar a:hover,
+        .sidebar a.active {
             background: #007bff;
             color: #fff;
         }
@@ -77,47 +78,71 @@
 
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar-top text-white">
-        <span class="fw-bold">Admin Panel</span>
-        <form action="{{ route('admin.logout') }}" method="POST" class="m-0">
-            @csrf
-            <button class="btn btn-sm btn-danger">Logout</button>
-        </form>
-    </nav>
+<nav class="navbar-top text-white">
+    <span class="fw-bold">Admin Panel</span>
+    <form action="{{ route('admin.logout') }}" method="POST" class="m-0">
+        @csrf
+        <button class="btn btn-sm btn-danger">Logout</button>
+    </form>
+</nav>
 
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <a href="{{ route('admin.dashboard') }}" class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">Dashboard</a>
-        <a href="{{ route('admin.categories.index') }}" class="{{ request()->is('admin/categories*') ? 'active' : '' }}">Categories</a>
-       
-        <a href="{{ route('admin.offers.index') }}" class="{{ request()->is('admin/offers*') ? 'active' : '' }}">Offers</a>
+<!-- Sidebar -->
+<div class="sidebar">
 
-        {{-- ✅ Safe route check to prevent disappearance --}}
-        @if (Route::has('admin.comments.index'))
-            <a href="{{ route('admin.comments.index') }}" class="{{ request()->is('admin/comments*') ? 'active' : '' }}">Comments</a>
-        @endif
+    <a href="{{ route('admin.dashboard') }}" class="{{ request()->is('admin/dashboard') ? 'active' : '' }}">
+        Dashboard
+    </a>
 
-        <a href="{{ route('admin.users.index') }}" class="{{ request()->is('admin/users*') ? 'active' : '' }}">Users</a>
-        <a href="{{ route('admin.settings.index') }}" class="{{ request()->is('admin/settings*') ? 'active' : '' }}">Settings</a>
+    <a href="{{ route('admin.categories.index') }}" class="{{ request()->is('admin/categories*') ? 'active' : '' }}">
+        Categories
+    </a>
 
-        {{-- ✅ NEW LINK: Newsletter Subscribers --}}
-        @if (Route::has('admin.newsletters.index'))
-            <a href="{{ route('admin.newsletters.index') }}" class="{{ request()->is('admin/newsletters*') ? 'active' : '' }}">Newsletter Subscribers</a>
+    <a href="{{ route('admin.offers.index') }}" class="{{ request()->is('admin/offers*') ? 'active' : '' }}">
+        Offers
+    </a>
 
-            <a href="{{ route('admin.banners.index') }}" class="{{ request()->is('admin/banners*') ? 'active' : '' }}">Banners</a>
+    @if (Route::has('admin.comments.index'))
+        <a href="{{ route('admin.comments.index') }}" class="{{ request()->is('admin/comments*') ? 'active' : '' }}">
+            Comments
+        </a>
+    @endif
 
-        @endif
-    </div>
+    <a href="{{ route('admin.users.index') }}" class="{{ request()->is('admin/users*') ? 'active' : '' }}">
+        Users
+    </a>
 
-    <!-- Content -->
-    <div class="content-page">
-        @yield('content')
+    <a href="{{ route('admin.settings.index') }}" class="{{ request()->is('admin/settings*') ? 'active' : '' }}">
+        Settings
+    </a>
 
-        <footer>
-            <p>&copy; {{ date('Y') }} Dsolution. All rights reserved.</p>
-        </footer>
-    </div>
+    @if (Route::has('admin.newsletters.index'))
+        <a href="{{ route('admin.newsletters.index') }}" class="{{ request()->is('admin/newsletters*') ? 'active' : '' }}">
+            Newsletter Subscribers
+        </a>
+    @endif
+
+    @if (Route::has('admin.banners.index'))
+        <a href="{{ route('admin.banners.index') }}" class="{{ request()->is('admin/banners*') ? 'active' : '' }}">
+            Banners
+        </a>
+    @endif
+
+    {{-- ⭐ ADD SUBSCRIPTION PLANS MENU --}}
+    @if (Route::has('admin.plans.index'))
+        <a href="{{ route('admin.plans.index') }}" class="{{ request()->is('admin/plans*') ? 'active' : '' }}">
+            Subscription Plans
+        </a>
+    @endif
+
+</div>
+
+<div class="content-page">
+    @yield('content')
+
+    <footer>
+        <p>&copy; {{ date('Y') }} Dsolution. All rights reserved.</p>
+    </footer>
+</div>
 
 </body>
 </html>

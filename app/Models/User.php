@@ -24,6 +24,7 @@ class User extends Authenticatable
     'phone',
     'login_type',
     'is_blocked',
+    'google_id',
 ];
 
     /**

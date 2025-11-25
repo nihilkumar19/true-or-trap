@@ -8,6 +8,9 @@
     {{-- Bootstrap --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    {{-- ⭐ REQUIRED for Social Icons --}}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
     {{-- Custom CSS --}}
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
 
@@ -25,32 +28,97 @@
 </head>
 <body>
 
-{{-- ==================== --}}
+{{-- ====================================== --}}
 {{-- NAVBAR --}}
-{{-- ==================== --}}
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container d-flex justify-content-between align-items-center">
+{{-- ====================================== --}}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
 
-        <a class="navbar-brand" href="/">
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold" href="{{ route('home') }}">
             OfferProofs
         </a>
 
-        <a href="{{ url('/subscribe') }}" class="btn btn-outline-light btn-sm">
-            Subscribe
-        </a>
+        <!-- Mobile Toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+
+            <ul class="navbar-nav align-items-center gap-2">
+
+                <!-- Plans Button -->
+                <li class="nav-item">
+                    <a href="{{ route('plans.index') }}" class="btn btn-outline-light btn-sm">
+                        Plans
+                    </a>
+                </li>
+
+                <!-- Subscribe -->
+                <li class="nav-item">
+                    <a href="{{ url('/subscribe') }}" class="btn btn-outline-light btn-sm">
+                        Subscribe
+                    </a>
+                </li>
+
+                @auth
+                    <!-- User Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="btn btn-light btn-sm dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            {{ Auth::user()->name }}
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+
+                            @if(!Auth::user()->phone)
+                                <li>
+                                    <a href="/verify-phone" class="dropdown-item">
+                                        Verify Phone
+                                    </a>
+                                </li>
+                            @endif
+
+                            <li>
+                                <form action="{{ route('user.logout') }}" method="POST">
+                                    @csrf
+                                    <button class="dropdown-item text-danger">
+                                        Logout
+                                    </button>
+                                </form>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                @else
+                    <!-- Login Button -->
+                    <li class="nav-item">
+                        <a href="{{ route('google.login') }}" class="btn btn-primary btn-sm">
+                            Login
+                        </a>
+                    </li>
+                @endauth
+            </ul>
+
+        </div>
+
     </div>
 </nav>
 
-{{-- ==================== --}}
+
+
+{{-- ====================================== --}}
 {{-- MAIN CONTENT --}}
-{{-- ==================== --}}
+{{-- ====================================== --}}
 <main class="py-4">
     @yield('content')
 </main>
 
-{{-- ==================== --}}
+
+{{-- ====================================== --}}
 {{-- FOOTER --}}
-{{-- ==================== --}}
+{{-- ====================================== --}}
 <footer class="bg-light py-5 mt-5 border-top">
     <div class="container text-center">
 
