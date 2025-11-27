@@ -64,7 +64,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-        // Resources
+        // Main Modules
         Route::resource('categories', CategoryController::class);
         Route::resource('offers', ArticleOfferController::class);
         Route::resource('banners', BannerController::class)->except(['show']);
@@ -80,22 +80,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('comments/{comment}', [OfferCommentController::class, 'destroy'])->name('comments.destroy');
 
         // Users
-        Route::resource('users', UserController::class)->only(['index','update','destroy']);
+        Route::resource('users', UserController::class)->only(['index', 'update', 'destroy']);
 
         // Settings
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
         Route::post('settings/update-password', [SettingController::class, 'updatePassword'])->name('settings.updatePassword');
 
-        // Reports (Admin Panel)
-        Route::resource('reports', ReportAdminController::class)->except(['create','store']);
+        // Reports
+        Route::resource('reports', ReportAdminController::class)->except(['create', 'store']);
         Route::get('reports/{id}/convert', [ReportAdminController::class, 'convert'])->name('reports.convert');
 
-        // Seller Collaboration Requests
-        Route::resource('seller-requests', SellerRequestController::class)->except(['create','store','edit']);
+        // Seller Requests
+        Route::resource('seller-requests', SellerRequestController::class)->except(['create', 'store', 'edit']);
 
-        // Subscription Management (Admin)
-        Route::resource('subscriptions', SubscriptionAdminController::class)->only(['index','show','update','destroy']);
+        // Subscription Management
+        Route::resource('subscriptions', SubscriptionAdminController::class)->only(['index', 'show', 'update', 'destroy']);
         Route::post('subscriptions/{id}/approve', [AdminSubscriptionController::class, 'approve'])->name('subscriptions.approve');
         Route::post('subscriptions/{id}/reject', [AdminSubscriptionController::class, 'reject'])->name('subscriptions.reject');
     });
@@ -117,7 +117,7 @@ Route::get('/category/{slug}', [FrontCategoryController::class, 'show'])->name('
 // Offers
 Route::get('/offer/{category}/{slug}', [FrontOfferController::class, 'show'])->name('offer.view');
 
-// Offer Comment (requires login)
+// Offer Comments
 Route::post('/offer/{offer}/comment', [FrontOfferCommentController::class, 'store'])
     ->middleware('auth')
     ->name('offer.comment.store');
@@ -141,67 +141,59 @@ Route::get('/contact', [PageController::class, 'contact'])->name('page.contact')
 | AUTH ROUTES
 |--------------------------------------------------------------------------
 */
-// Google OAuth
+
+// Google Login
 Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.login');
 Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
 
 // Phone OTP
-Route::get('/verify-phone', [PhoneController::class, 'showForm'])->middleware('auth');
-Route::post('/verify-phone', [PhoneController::class, 'savePhone'])->middleware('auth');
+Route::middleware('auth')->group(function () {
+    Route::get('/verify-phone', [PhoneController::class, 'showForm']);
+    Route::post('/verify-phone', [PhoneController::class, 'savePhone']);
+});
 
-// Login redirect
+// Redirect /login → google.login
 Route::get('/login', fn() => redirect()->route('google.login'))->name('login');
 
-// Logout
 Route::post('/logout', function () {
     Auth::logout();
     return redirect('/');
 })->middleware('auth')->name('user.logout');
 
-
 /*
 |--------------------------------------------------------------------------
-| FRONTEND SUBSCRIPTION SYSTEM
+| SUBSCRIPTION ROUTES (USER)
 |--------------------------------------------------------------------------
 */
 
-// Show plans
+// View all plans
 Route::get('/plans', [SubscriptionController::class, 'index'])->name('plans.index');
 
-// Purchase Page
+// Purchase Plan
 Route::get('/plans/{plan}/purchase', [SubscriptionController::class, 'purchasePage'])
-    ->name('plans.purchase')
-    ->middleware('auth');
+    ->middleware('auth')
+    ->name('plans.purchase');
 
 // Confirm Purchase
 Route::post('/plans/{plan}/purchase-confirm', [SubscriptionController::class, 'purchaseConfirm'])
-    ->name('plans.purchase.confirm')
-    ->middleware('auth');
+    ->middleware('auth')
+    ->name('plans.purchase.confirm');
 
 // My Plan
-<<<<<<< HEAD
-Route::get('/my-Plan', [SubscriptionController::class, 'myPlan'])
-=======
 Route::get('/my-plan', [SubscriptionController::class, 'myPlan'])
->>>>>>> 5f6b75d (update)
-    ->name('user.myplan')
-    ->middleware('auth');
+    ->middleware('auth')
+    ->name('user.myplan');
 
-// Simple Contact-Based Subscription
+// Manual Elite Request
 Route::middleware('auth')->group(function () {
-<<<<<<< HEAD
-    Route::get('/plans-Basic', [SubscriptionController::class, 'showForm'])->name('plans.basic');
-    Route::post('/plans-Basic', [SubscriptionController::class, 'store'])->name('plans.basic.store');
-=======
     Route::get('/plans-basic', [SubscriptionController::class, 'showForm'])->name('plans.basic');
     Route::post('/plans-basic', [SubscriptionController::class, 'store'])->name('plans.basic.store');
->>>>>>> 5f6b75d (update)
 });
 
 
 /*
 |--------------------------------------------------------------------------
-| SELLER + REPORT ROUTES
+| SELLER & REPORT ROUTES
 |--------------------------------------------------------------------------
 */
 
@@ -212,4 +204,3 @@ Route::post('/seller-collaboration', [SellerController::class, 'submitForm'])->n
 // Public Report Form
 Route::get('/report-offer', [ReportController::class, 'form'])->name('report.form');
 Route::post('/report-offer', [ReportController::class, 'submit'])->name('report.submit');
-
