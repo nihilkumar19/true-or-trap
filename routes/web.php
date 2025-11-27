@@ -64,7 +64,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-        // Main Modules
+        // Modules
         Route::resource('categories', CategoryController::class);
         Route::resource('offers', ArticleOfferController::class);
         Route::resource('banners', BannerController::class)->except(['show']);
@@ -114,10 +114,12 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 // Categories
 Route::get('/category/{slug}', [FrontCategoryController::class, 'show'])->name('category.show');
 
-// Offers
-Route::get('/offer/{category}/{slug}', [FrontOfferController::class, 'show'])->name('offer.view');
+// Offer Details
+Route::get('/offer/{category}/{slug}', [FrontOfferController::class, 'show'])
+    ->middleware('auth')
+    ->name('offer.view');
 
-// Offer Comments
+// Offer Comments (login required)
 Route::post('/offer/{offer}/comment', [FrontOfferCommentController::class, 'store'])
     ->middleware('auth')
     ->name('offer.comment.store');
@@ -126,7 +128,7 @@ Route::post('/offer/{offer}/comment', [FrontOfferCommentController::class, 'stor
 Route::view('/subscribe', 'frontend.subscribe');
 Route::post('/subscribe', [FrontNewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
 
-// Offers Listing
+// Listing
 Route::get('/offers', [FrontListingController::class, 'index'])->name('offers.index');
 
 // Pages
@@ -142,50 +144,46 @@ Route::get('/contact', [PageController::class, 'contact'])->name('page.contact')
 |--------------------------------------------------------------------------
 */
 
-// Google Login
+// Google OAuth
 Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.login');
 Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
 
-// Phone OTP
+// Phone OTP (must be logged in)
 Route::middleware('auth')->group(function () {
     Route::get('/verify-phone', [PhoneController::class, 'showForm']);
     Route::post('/verify-phone', [PhoneController::class, 'savePhone']);
 });
 
-// Redirect /login → google.login
+// Redirect /login → Google Login
 Route::get('/login', fn() => redirect()->route('google.login'))->name('login');
 
+// Logout
 Route::post('/logout', function () {
     Auth::logout();
     return redirect('/');
 })->middleware('auth')->name('user.logout');
 
+
 /*
 |--------------------------------------------------------------------------
-| SUBSCRIPTION ROUTES (USER)
+| SUBSCRIPTIONS (LOGIN REQUIRED)
 |--------------------------------------------------------------------------
 */
-
-// View all plans
-Route::get('/plans', [SubscriptionController::class, 'index'])->name('plans.index');
-
-// Purchase Plan
-Route::get('/plans/{plan}/purchase', [SubscriptionController::class, 'purchasePage'])
-    ->middleware('auth')
-    ->name('plans.purchase');
-
-// Confirm Purchase
-Route::post('/plans/{plan}/purchase-confirm', [SubscriptionController::class, 'purchaseConfirm'])
-    ->middleware('auth')
-    ->name('plans.purchase.confirm');
-
-// My Plan
-Route::get('/my-plan', [SubscriptionController::class, 'myPlan'])
-    ->middleware('auth')
-    ->name('user.myplan');
-
-// Manual Elite Request
 Route::middleware('auth')->group(function () {
+
+    // View all plans
+    Route::get('/plans', [SubscriptionController::class, 'index'])->name('plans.index');
+
+    // Purchase Plan
+    Route::get('/plans/{plan}/purchase', [SubscriptionController::class, 'purchasePage'])->name('plans.purchase');
+
+    // Confirm Purchase
+    Route::post('/plans/{plan}/purchase-confirm', [SubscriptionController::class, 'purchaseConfirm'])->name('plans.purchase.confirm');
+
+    // My Plan
+    Route::get('/my-plan', [SubscriptionController::class, 'myPlan'])->name('user.myplan');
+
+    // Manual Elite Request
     Route::get('/plans-basic', [SubscriptionController::class, 'showForm'])->name('plans.basic');
     Route::post('/plans-basic', [SubscriptionController::class, 'store'])->name('plans.basic.store');
 });
@@ -198,9 +196,14 @@ Route::middleware('auth')->group(function () {
 */
 
 // Seller Collaboration
+Route::middleware('auth')->group(function () {
 Route::get('/seller-collaboration', [SellerController::class, 'showForm'])->name('seller.form');
 Route::post('/seller-collaboration', [SellerController::class, 'submitForm'])->name('seller.submit');
+});
 
-// Public Report Form
-Route::get('/report-offer', [ReportController::class, 'form'])->name('report.form');
-Route::post('/report-offer', [ReportController::class, 'submit'])->name('report.submit');
+
+// Public Offer Report
+Route::middleware('auth')->group(function () {
+    Route::get('/report-offer', [ReportController::class, 'form'])->name('report.form');
+    Route::post('/report-offer', [ReportController::class, 'submit'])->name('report.submit');
+});

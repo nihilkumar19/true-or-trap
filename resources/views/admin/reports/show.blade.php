@@ -1,10 +1,8 @@
 @extends('admin.layouts.admin')
 
-@section('title', 'Report Details')
+@section('title','Report Details')
 
 @section('content')
-
-<h3>Report Details</h3>
 
 <a href="{{ route('admin.reports.index') }}" class="btn btn-secondary btn-sm mb-3">
     ← Back to Reports
@@ -13,23 +11,33 @@
 <div class="card">
     <div class="card-body">
 
-        <h5><strong>Platform:</strong> {{ $report->platform }}</h5>
+        <h4 class="mb-3">Report Details</h4>
 
-        <p><strong>Offer Link:</strong> 
-            <a href="{{ $report->offer_link }}" target="_blank">{{ $report->offer_link }}</a>
+        <p><strong>Platform:</strong> {{ $report->platform }}</p>
+
+        <p><strong>Offer Link:</strong>
+            <a href="{{ $report->offer_link }}" target="_blank">
+                {{ $report->offer_link }}
+            </a>
         </p>
 
         <p><strong>User Opinion:</strong> {{ $report->user_opinion }}</p>
 
         <p><strong>Description:</strong><br>
-            {{ $report->description }}
+            {{ $report->description ?? '—' }}
         </p>
 
-        @if($report->attachment)
-            <p><strong>Attachment:</strong></p>
-            <img src="{{ asset('uploads/reports/' . $report->attachment) }}" 
-                 style="max-width:300px;" 
-                 class="img-thumbnail">
+        <p><strong>User Name:</strong> {{ $report->user_name ?? '—' }}</p>
+
+        <p><strong>Email:</strong> {{ $report->email }}</p>
+
+        <p><strong>Phone:</strong> {{ $report->phone }}</p>
+
+        @if($report->screenshot)
+            <p><strong>Screenshot:</strong></p>
+            <img src="{{ asset('uploads/reports/' . $report->screenshot) }}" 
+                 class="img-fluid img-thumbnail mb-3"
+                 style="max-width: 350px;">
         @endif
 
         <hr>
@@ -39,26 +47,21 @@
             @csrf
             @method('PUT')
 
-            <div class="mb-3">
-                <label>Status</label>
-                <select name="status" class="form-control">
-                    <option value="pending"   {{ $report->status == 'pending' ? 'selected' : '' }}>Pending</option>
-                    <option value="reviewed"  {{ $report->status == 'reviewed' ? 'selected' : '' }}>Reviewed</option>
-                    <option value="approved"  {{ $report->status == 'approved' ? 'selected' : '' }}>Approved</option>
-                    <option value="rejected"  {{ $report->status == 'rejected' ? 'selected' : '' }}>Rejected</option>
-                </select>
-            </div>
+            <label>Status</label>
+            <select name="status" class="form-control mb-3">
+                <option value="Pending"   {{ $report->status == 'Pending' ? 'selected' : '' }}>Pending</option>
+                <option value="Reviewed"  {{ $report->status == 'Reviewed' ? 'selected' : '' }}>Reviewed</option>
+                <option value="Approved"  {{ $report->status == 'Approved' ? 'selected' : '' }}>Approved</option>
+                <option value="Rejected"  {{ $report->status == 'Rejected' ? 'selected' : '' }}>Rejected</option>
+            </select>
 
             <button class="btn btn-primary">Update Status</button>
         </form>
 
-        {{-- ⭐ Convert Report → Article Draft --}}
-        <form action="{{ route('admin.reports.convert', $report->id) }}" method="GET">
-            @csrf
-            <button class="btn btn-success mt-3">
-                Convert to Article Draft
-            </button>
-        </form>
+        <a href="{{ route('admin.reports.convert', $report->id) }}"
+           class="btn btn-success mt-3">
+           Convert to Article Draft
+        </a>
 
     </div>
 </div>

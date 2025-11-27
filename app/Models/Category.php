@@ -10,11 +10,12 @@ class Category extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'name',
-        'icon',
-        'display_order',
-    ];
+   protected $fillable = [
+    'name',
+    'slug',
+    'icon',
+    'display_order',
+];
 
      /** Relation: Category → Offers */
     public function offers()

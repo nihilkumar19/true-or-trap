@@ -8,7 +8,7 @@
     {{-- Bootstrap --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    {{-- ⭐ REQUIRED for Social Icons --}}
+    {{-- Social Icons --}}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
     {{-- Custom CSS --}}
@@ -62,12 +62,7 @@
                     </a>
                 </li>
 
-                <!-- Subscribe -->
-                <li class="nav-item">
-                    <a href="{{ url('/subscribe') }}" class="btn btn-outline-light btn-sm">
-                        Subscribe
-                    </a>
-                </li>
+                {{-- Removed Subscribe from Navbar --}}
 
                 @auth
 
@@ -100,7 +95,6 @@
                                     </button>
                                 </form>
                             </li>
-
                         </ul>
                     </li>
 
@@ -136,12 +130,13 @@
     <div class="container text-center">
 
         <p class="mt-4">
-    <a href="{{ route('page.about') }}">About</a> |
-    <a href="{{ route('page.terms') }}">Terms & Conditions</a> |
-    <a href="{{ route('page.privacy') }}">Privacy Policy</a> |
-    <a href="{{ route('page.contact') }}">Contact Us</a> |
-    <a href="{{ route('seller.form') }}">For Sellers</a>
-</p>
+            <a href="{{ route('page.about') }}">About</a> |
+            <a href="{{ route('page.terms') }}">Terms & Conditions</a> |
+            <a href="{{ route('page.privacy') }}">Privacy Policy</a> |
+            <a href="{{ route('page.contact') }}">Contact Us</a> |
+            <a href="{{ route('seller.form') }}">For Sellers</a> |
+            <a href="{{ url('/subscribe') }}">Subscribe</a>
+        </p>
 
         <p class="text-muted small">
             © {{ date('Y') }} DSolution. All rights reserved.

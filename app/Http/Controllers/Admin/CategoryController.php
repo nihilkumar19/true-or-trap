@@ -23,25 +23,28 @@ class CategoryController extends Controller
     }
 
     // Store new category
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'name'          => 'required|string|max:255',
-            'icon'          => 'nullable|image|mimes:jpg,jpeg,png,svg|max:3072',
-            'display_order' => 'required|integer|min:1|max:10|unique:categories,display_order',
-        ]);
+   public function store(Request $request)
+{
+    $validated = $request->validate([
+        'name'          => 'required|string|max:255',
+        'icon'          => 'nullable|image|mimes:jpg,jpeg,png,svg|max:3072',
+        'display_order' => 'required|integer|min:1|max:10|unique:categories,display_order',
+    ]);
 
-        if ($request->hasFile('icon')) {
-            $file = $request->file('icon');
-            $fileName = time().'_'.$file->getClientOriginalName();
-            $file->move(public_path('uploads/categories'), $fileName);
-            $validated['icon'] = 'uploads/categories/'.$fileName;
-        }
-
-        Category::create($validated);
-
-        return redirect()->route('admin.categories.index')->with('success','Category Created Successfully!');
+    if ($request->hasFile('icon')) {
+        $file = $request->file('icon');
+        $fileName = time().'_'.$file->getClientOriginalName();
+        $file->move(public_path('uploads/categories'), $fileName);
+        $validated['icon'] = 'uploads/categories/'.$fileName;
     }
+
+    // ⭐ Auto-generate slug
+    $validated['slug'] = \Illuminate\Support\Str::slug($validated['name']);
+
+    Category::create($validated);
+
+    return redirect()->route('admin.categories.index')->with('success','Category Created Successfully!');
+}
 
     // Show edit category form
     public function edit(Category $category)

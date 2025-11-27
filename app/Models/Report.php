@@ -6,15 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Report extends Model
 {
-    protected $fillable = [
+   protected $fillable = [
     'offer_link',
     'platform',
     'description',
     'user_name',
-    'contact',
-    'user_opinion',   // ← missing earlier
+    'email',
+    'phone',
+    'user_opinion',
     'screenshot',
-    'status',
+    'status'
 ];
 
 }

@@ -16,15 +16,17 @@ class ReportController extends Controller
 
     public function submit(Request $req)
     {
-        $data = $req->validate([
-            'offer_link'  => 'required|url',
-            'platform'    => 'required',
-            'description' => 'nullable|string',
-            'user_name'   => 'nullable|string',
-            'contact'     => 'nullable|string',
-            'user_opinion' => 'required|string',
-            'screenshot'  => 'nullable|file|max:4096',
-        ]);
+       $data = $req->validate([
+    'offer_link'  => 'required|url',
+    'platform'    => 'required',
+    'description' => 'nullable|string',
+    'user_name'   => 'nullable|string',
+    'email'       => 'required|email',
+    'phone'       => 'required|string|min:8',
+    'user_opinion' => 'required|string',
+    'screenshot'  => 'nullable|file|max:4096',
+]);
+
 
         // Handle file upload
         if ($req->hasFile('screenshot')) {
