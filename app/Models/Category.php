@@ -15,4 +15,10 @@ class Category extends Model
         'icon',
         'display_order',
     ];
+
+     /** Relation: Category → Offers */
+    public function offers()
+    {
+        return $this->hasMany(\App\Models\ArticleOffer::class, 'category_id');
+    }
 }

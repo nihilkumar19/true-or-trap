@@ -11,30 +11,31 @@ class OfferCommentController extends Controller
 {
     /**
      * Store user comment for an offer.
-     * Comment is NOT shown publicly – only visible in admin panel.
      */
     public function store($offerId, Request $request)
     {
-        // Validate input (text only as per requirement)
+        // Validate comment
         $data = $request->validate([
             'comment_text' => 'required|string|max:1000',
         ]);
 
-        // Ensure offer exists and is enabled/public
+        // Check offer exists and is public
         $offer = ArticleOffer::where('id', $offerId)
             ->where('is_enabled', true)
             ->where('status', 1)
             ->firstOrFail();
 
-        // Create comment (no public display)
+        $user = auth()->user(); // logged-in user
+
+        // Save comment with correct column names
         OfferComment::create([
             'offer_id'     => $offer->id,
-            'user_id'      => null,               // later you can link logged-in user
-            'name'         => null,               // or collect in future
-            'email'        => null,
-            'phone'        => null,
+            'user_id'      => $user?->id,       // save logged user id
+            'user_name'    => $user?->name,     // correct column
+            'user_email'   => $user?->email,    // correct column
+            'user_phone'   => $user?->phone,    // correct column
             'comment_text' => $data['comment_text'],
-            'is_reviewed'  => false,              // admin will review later
+            'is_reviewed'  => 0,                // pending review
         ]);
 
         return back()->with('success', 'Your feedback has been recorded.');

@@ -179,14 +179,23 @@ Route::post('/plans/{plan}/purchase-confirm', [SubscriptionController::class, 'p
     ->middleware('auth');
 
 // My Plan
+<<<<<<< HEAD
 Route::get('/my-Plan', [SubscriptionController::class, 'myPlan'])
+=======
+Route::get('/my-plan', [SubscriptionController::class, 'myPlan'])
+>>>>>>> 5f6b75d (update)
     ->name('user.myplan')
     ->middleware('auth');
 
 // Simple Contact-Based Subscription
 Route::middleware('auth')->group(function () {
+<<<<<<< HEAD
     Route::get('/plans-Basic', [SubscriptionController::class, 'showForm'])->name('plans.basic');
     Route::post('/plans-Basic', [SubscriptionController::class, 'store'])->name('plans.basic.store');
+=======
+    Route::get('/plans-basic', [SubscriptionController::class, 'showForm'])->name('plans.basic');
+    Route::post('/plans-basic', [SubscriptionController::class, 'store'])->name('plans.basic.store');
+>>>>>>> 5f6b75d (update)
 });
 
 
